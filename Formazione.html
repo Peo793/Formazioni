@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Formazioni · Rosa giocatori</title>
+<link rel="stylesheet" href="Formazione.css">
+</head>
+<body>
+<header><small>FORMAZIONI / PASSO 01</small><h1>La tua rosa, ruolo per ruolo.</h1><p>Inserisci i giocatori e indica dove possono giocare. Per ogni ruolo scelto, assegna una valutazione da 1 a 10.</p></header>
+<main>
+<section class="toolbar" aria-label="Impostazioni rosa"><div class="intro"><strong>Costruiamo la squadra</strong><p>Imposta il numero di giocatori, poi compila le schede.</p></div><label class="count">Giocatori in rosa<input id="count" type="number" min="1" max="100" value="16"></label><button id="apply" class="primary">Aggiorna rosa</button></section>
+<div class="summary" aria-live="polite"><span><strong id="total">0</strong> giocatori</span><span><strong id="complete">0</strong> schede complete</span><span><strong id="keepers">0</strong> con ruolo portiere</span></div>
+<p class="help">Seleziona uno o più ruoli per ciascun giocatore. <strong>1 = meno preparato · 10 = ruolo per eccellenza.</strong> Sono ammessi punteggi uguali: un valore più alto indicherà una maggiore priorità per quel ruolo nelle future formazioni.</p>
+<div id="players"></div>
+<p id="message" class="message" role="status"></p>
+<div class="actions"><button id="import">Importa rosa</button><button id="export">Esporta rosa</button><button id="save" class="primary">Salva rosa</button></div>
+<input id="file" type="file" accept=".json,application/json" hidden>
+<details><summary>Ruoli e funzionamento</summary><p>P: portiere; DC: difensore centrale; TD/TS: terzino destro/sinistro; ED/ES: esterno destro/sinistro; MED: mediano; CC: centrocampista centrale; MD/MS: mezzala destra/sinistra; TQ: trequartista; AD/AS: ala destra/sinistra; SP: seconda punta; PC: punta centrale.</p><p>Il numero sulla scheda è progressivo e non è il numero di maglia. Una scheda è completa quando contiene cognome, nome, anno di nascita valido e almeno un ruolo con voto da 1 a 10. I ruoli non selezionati non sono candidati all'assegnazione.</p><p>Questa prima pagina gestisce soltanto la rosa: non genera ancora formazioni. Puoi esportare i dati e importarli su un altro dispositivo.</p></details>
+<footer>I dati vengono salvati solo nel browser di questo dispositivo, senza inviarli a un server. Il salvataggio locale dipende dalle impostazioni del browser: esporta una copia per conservarli o trasferirli. Inserisci soltanto i dati necessari, soprattutto per giocatori minorenni.</footer>
+</main>
+<script src="Formazione.js" defer></script>
+</body>
+</html>
